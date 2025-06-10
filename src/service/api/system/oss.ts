@@ -10,6 +10,14 @@ export function fetchGetOssList(params?: Api.System.OssSearchParams) {
   });
 }
 
+// 查询OSS对象基于id串
+export function listByIds(ossId: string | number) {
+  return request({
+    url: `/resource/oss/listByIds/${ossId}`,
+    method: 'get'
+  });
+}
+
 /** 批量删除文件管理 */
 export function fetchBatchDeleteOss(ossIds: CommonType.IdType[]) {
   return request<boolean>({
