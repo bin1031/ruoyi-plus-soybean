@@ -127,14 +127,14 @@ async function handleBatchDelete() {
   // request
   const { error } = await fetchBatchDelete${BusinessName}(checkedRowKeys.value);
   if (error) return;
-  onBatchDeleted();
+  await onBatchDeleted();
 }
 
 async function handleDelete(#foreach($column in $columns)#if($column.isPk == '1')$column.javaField#end#end: CommonType.IdType) {
   // request
   const { error } = await fetchBatchDelete${BusinessName}([#foreach($column in $columns)#if($column.isPk == '1')$column.javaField#end#end]);
   if (error) return;
-  onDeleted();
+  await onDeleted();
 }
 
 function edit(#foreach($column in $columns)#if($column.isPk == '1')$column.javaField#end#end: CommonType.IdType) {
