@@ -78,3 +78,12 @@ export function fetchGetRoleUserList(params: Api.System.UserSearchParams) {
     params
   });
 }
+
+/** 修改 角色分配的用户 */
+export function fetchUpdateRoleUser(roleId?: CommonType.IdType ,userIds?: string) {
+  return request<boolean>({
+    url: '/system/role/authUser/selectAll',
+    method: 'put',
+    params: { roleId,userIds}
+  });
+}
