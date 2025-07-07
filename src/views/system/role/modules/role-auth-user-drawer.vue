@@ -1,7 +1,7 @@
 <script setup lang="tsx">
 import { computed, ref, watch } from 'vue';
 import { NDatePicker } from 'naive-ui';
-import { fetchGetRoleUserList, fetchGetUserList } from '@/service/api/system';
+import { fetchGetRoleUserList, fetchGetUserList, fetchUpdateRoleUser } from '@/service/api/system';
 import { useAppStore } from '@/store/modules/app';
 import { useDict } from '@/hooks/business/dict';
 import { useTable, useTableOperate } from '@/hooks/common/table';
@@ -124,6 +124,11 @@ function closeDrawer() {
 }
 
 async function handleSubmit() {
+  const { error } = await fetchUpdateRoleUser(
+  props.rowData?.roleId,
+  checkedRowKeys.value.join(','),
+  );
+  if (error) return;
   window.$message?.success($t('common.updateSuccess'));
   closeDrawer();
   emit('submitted');
