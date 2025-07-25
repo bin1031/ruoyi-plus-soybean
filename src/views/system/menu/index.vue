@@ -113,6 +113,7 @@ function renderLabel({ option }: { option: TreeOption }) {
   if (label?.startsWith('route.') || label?.startsWith('menu.')) {
     label = $t(label as App.I18n.I18nKey);
   }
+  <SvgIcon icon="codex:hidden" class="text-21px" />
   return <div>{label}</div>;
 }
 
