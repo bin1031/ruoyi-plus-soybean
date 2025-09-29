@@ -11,6 +11,13 @@ defineOptions({
 
 const value = defineModel<string | null>('value', { required: false, default: '' });
 
+interface Props {
+  autofocus?: boolean;
+}
+const props = withDefaults(defineProps<Props>(), {
+  autofocus: true
+});
+
 const appStore = useAppStore();
 const themeStore = useThemeStore();
 
@@ -30,6 +37,7 @@ const headers: Record<string, string> = {
     :is-dark="themeStore.darkMode"
     :upload-url="`${baseURL}/resource/oss/upload`"
     :upload-headers="headers"
+    :autofocus="props.autofocus"
   />
 </template>
 

@@ -20,6 +20,16 @@ const codeUrl = ref<string>();
 const captchaEnabled = ref<boolean>(false);
 const tenantEnabled = ref<boolean>(false);
 const tenantOption = ref<SelectOption[]>([]);
+const memberTypeOption = ref<SelectOption[]>([
+  {
+    label: '企业会员',
+    value: 'ENTERPRISE'
+  },
+  {
+    label: '个人会员',
+    value: 'PERSONAL'
+  }
+]);
 
 const model: Api.Auth.RegisterForm = reactive({
   tenantId: '000000',
@@ -27,7 +37,8 @@ const model: Api.Auth.RegisterForm = reactive({
   code: '',
   password: '',
   confirmPassword: '',
-  userType: 'sys_user'
+  userType: 'sys_user',
+  memberType: 'ENTERPRISE'
 });
 
 type RuleKey = Extract<keyof Api.Auth.RegisterForm, 'username' | 'password' | 'confirmPassword' | 'code' | 'tenantId'>;
@@ -56,7 +67,8 @@ async function handleSubmit() {
       uuid: model.uuid,
       grantType: 'password',
       userType: model.userType,
-      clientId: import.meta.env.VITE_APP_CLIENT_ID
+      clientId: import.meta.env.VITE_APP_CLIENT_ID,
+      memberType: model.memberType
     });
     if (error) {
       handleFetchCaptchaCode();
@@ -116,6 +128,9 @@ handleFetchCaptchaCode();
     >
       <NFormItem v-if="tenantEnabled" path="tenantId">
         <NSelect v-model:value="model.tenantId" :options="tenantOption" :enabled="tenantEnabled" />
+      </NFormItem>
+      <NFormItem path="memberType">
+        <NSelect v-model:value="model.memberType" :options="memberTypeOption" />
       </NFormItem>
       <NFormItem path="username">
         <NInput v-model:value="model.username" :placeholder="$t('page.login.common.userNamePlaceholder')" />

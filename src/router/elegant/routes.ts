@@ -40,6 +40,62 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'consult',
+    path: '/consult',
+    component: 'layout.base',
+    meta: {
+      title: 'consult',
+      i18nKey: 'route.consult'
+    },
+    children: [
+      {
+        name: 'consult_info-consult',
+        path: '/consult/info-consult',
+        component: 'view.consult_info-consult',
+        meta: {
+          title: 'consult_info-consult',
+          i18nKey: 'route.consult_info-consult'
+        }
+      },
+      {
+        name: 'consult_pjt-consult',
+        path: '/consult/pjt-consult',
+        component: 'view.consult_pjt-consult',
+        meta: {
+          title: 'consult_pjt-consult',
+          i18nKey: 'route.consult_pjt-consult'
+        }
+      },
+      {
+        name: 'consult_product-inquiry',
+        path: '/consult/product-inquiry',
+        component: 'view.consult_product-inquiry',
+        meta: {
+          title: 'consult_product-inquiry',
+          i18nKey: 'route.consult_product-inquiry'
+        }
+      },
+      {
+        name: 'consult_reply-template',
+        path: '/consult/reply-template',
+        component: 'view.consult_reply-template',
+        meta: {
+          title: 'consult_reply-template',
+          i18nKey: 'route.consult_reply-template'
+        }
+      },
+      {
+        name: 'consult_service-info',
+        path: '/consult/service-info',
+        component: 'view.consult_service-info',
+        meta: {
+          title: 'consult_service-info',
+          i18nKey: 'route.consult_service-info'
+        }
+      }
+    ]
+  },
+  {
     name: 'demo',
     path: '/demo',
     component: 'layout.base',
@@ -91,6 +147,116 @@ export const generatedRoutes: GeneratedRoute[] = [
       hideInMenu: true,
       keepAlive: true
     }
+  },
+  {
+    name: 'information',
+    path: '/information',
+    component: 'layout.base',
+    meta: {
+      title: 'information',
+      i18nKey: 'route.information'
+    },
+    children: [
+      {
+        name: 'information_activity',
+        path: '/information/activity',
+        component: 'view.information_activity',
+        meta: {
+          title: 'information_activity',
+          i18nKey: 'route.information_activity'
+        }
+      },
+      {
+        name: 'information_article',
+        path: '/information/article',
+        component: 'view.information_article',
+        meta: {
+          title: 'information_article',
+          i18nKey: 'route.information_article'
+        }
+      },
+      {
+        name: 'information_member-application',
+        path: '/information/member-application',
+        component: 'view.information_member-application',
+        meta: {
+          title: 'information_member-application',
+          i18nKey: 'route.information_member-application'
+        }
+      },
+      {
+        name: 'information_pjt-info',
+        path: '/information/pjt-info',
+        component: 'view.information_pjt-info',
+        meta: {
+          title: 'information_pjt-info',
+          i18nKey: 'route.information_pjt-info'
+        }
+      },
+      {
+        name: 'information_prod-category',
+        path: '/information/prod-category',
+        component: 'view.information_prod-category',
+        meta: {
+          title: 'information_prod-category',
+          i18nKey: 'route.information_prod-category'
+        }
+      },
+      {
+        name: 'information_product',
+        path: '/information/product',
+        component: 'view.information_product',
+        meta: {
+          title: 'information_product',
+          i18nKey: 'route.information_product'
+        }
+      },
+      {
+        name: 'information_recommend-product-export',
+        path: '/information/recommend-product-export',
+        component: 'view.information_recommend-product-export',
+        meta: {
+          title: 'information_recommend-product-export',
+          i18nKey: 'route.information_recommend-product-export'
+        }
+      },
+      {
+        name: 'information_recommend-product-import',
+        path: '/information/recommend-product-import',
+        component: 'view.information_recommend-product-import',
+        meta: {
+          title: 'information_recommend-product-import',
+          i18nKey: 'route.information_recommend-product-import'
+        }
+      },
+      {
+        name: 'information_recommend-project',
+        path: '/information/recommend-project',
+        component: 'view.information_recommend-project',
+        meta: {
+          title: 'information_recommend-project',
+          i18nKey: 'route.information_recommend-project'
+        }
+      },
+      {
+        name: 'information_sys-banner',
+        path: '/information/sys-banner',
+        component: 'view.information_sys-banner',
+        meta: {
+          title: 'information_sys-banner',
+          i18nKey: 'route.information_sys-banner'
+        }
+      },
+      {
+        name: 'information_sys-tag',
+        path: '/information/sys-tag',
+        component: 'view.information_sys-tag',
+        meta: {
+          title: 'information_sys-tag',
+          i18nKey: 'route.information_sys-tag'
+        }
+      }
+    ]
   },
   {
     name: 'login',

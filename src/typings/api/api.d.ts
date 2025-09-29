@@ -134,6 +134,8 @@ declare namespace Api {
       confirmPassword?: string;
       /** 用户类型 */
       userType?: string;
+      /** 会员类型 */
+      memberType?: string;
     }
 
     /** login token data */

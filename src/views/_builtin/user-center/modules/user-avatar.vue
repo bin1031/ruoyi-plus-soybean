@@ -6,7 +6,8 @@ import { Cropper } from 'vue-advanced-cropper';
 import { useBoolean, useLoading } from '@sa/hooks';
 import { fetchUpdateUserAvatar } from '@/service/api/system';
 import { useAuthStore } from '@/store/modules/auth';
-import defaultAvatar from '@/assets/imgs/soybean.jpg';
+// import defaultAvatar from '@/assets/imgs/soybean.jpg';
+import defaultAvatar from '@/assets/imgs/logo1square.jpg';
 import 'vue-advanced-cropper/dist/style.css';
 
 interface CropperOptions {

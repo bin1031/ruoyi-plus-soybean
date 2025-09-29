@@ -24,6 +24,7 @@ interface Props {
   locale?: string;
   uploadUrl: string;
   uploadHeaders?: Record<string, string>;
+  autofocus?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -34,7 +35,8 @@ const props = withDefaults(defineProps<Props>(), {
   disabled: false,
   isDark: false,
   locale: 'zh_CN',
-  uploadHeaders: () => ({})
+  uploadHeaders: () => ({}),
+  autofocus: true
 });
 
 interface Emits {
@@ -98,7 +100,9 @@ const loading = ref(true);
 const initOptions = computed((): InitOptions => {
   const { height, options, plugins, toolbar } = props;
   return {
-    auto_focus: true,
+    // 先合入外部 options，稍后以 props.autofocus 覆盖 auto_focus
+    ...options,
+    auto_focus: props.autofocus ? true : undefined,
     branding: false, // 显示右下角的'使用 TinyMCE 构建'
     content_css: contentCss.value,
     content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }',
@@ -120,7 +124,6 @@ const initOptions = computed((): InitOptions => {
     skin: skinName.value,
     toolbar,
     toolbar_mode: 'sliding',
-    ...options,
     /** 覆盖默认的base64行为 */
     images_upload_handler: (blobInfo, progress) => {
       return new Promise((resolve, reject) => {
@@ -221,6 +224,23 @@ const events = computed(() => {
 .tox.tox-silver-sink.tox-tinymce-aux {
   /** 该样式默认为1300的zIndex  */
   z-index: 2025;
+}
+
+/* 全屏模式下的菜单和下拉框层级修复 */
+.tox-fullscreen {
+  .tox.tox-silver-sink.tox-tinymce-aux,
+  .tox-fullscreen ~ .tox.tox-tinymce-aux {
+    z-index: 9999 !important;
+  }
+
+  /* 确保全屏模式下的菜单、下拉框、工具栏等都能正常显示 */
+  .tox-collection,
+  .tox-menu,
+  .tox-toolbar,
+  .tox-pop,
+  .tox-dialog {
+    z-index: 10000 !important;
+  }
 }
 
 .app-tinymce {

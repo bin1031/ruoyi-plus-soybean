@@ -5,7 +5,8 @@ import { loginModuleRecord } from '@/constants/app';
 import { useAppStore } from '@/store/modules/app';
 import { useThemeStore } from '@/store/modules/theme';
 import loginBackground from '@/assets/svg-icon/login-background.svg';
-import { $t } from '@/locales';
+import logo from '@/assets/imgs/logo2.png';
+// import { $t } from '@/locales';
 import PwdLogin from './modules/pwd-login.vue';
 import CodeLogin from './modules/code-login.vue';
 import Register from './modules/register.vue';
@@ -45,12 +46,13 @@ const activeModule = computed(() => moduleMap[props.module || 'pwd-login']);
         <img class="w-60% sm:w-80%" :src="loginBackground" />
       </div>
     </div>
-    <div class="w-full flex-col-center px-24px py-32px lg:w-50%">
+    <div class="w-full flex-col-center bg-white px-24px py-32px lg:w-50%">
       <div class="mx-auto max-w-464px w-full">
         <header class="flex-y-center justify-between">
           <div class="flex-y-center gap-16px">
-            <SystemLogo class="text-30px text-primary sm:text-42px" />
-            <h3 class="text-24px text-primary font-500 sm:text-32px">{{ $t('system.title') }}</h3>
+            <img class="w-60% sm:w-80%" :src="logo" />
+            <!-- <SystemLogo class="text-30px text-primary sm:text-42px" /> -->
+            <!-- <h3 class="text-24px text-primary font-500 sm:text-32px">{{ $t('system.title') }}</h3> -->
           </div>
           <div class="flex-y-center">
             <ThemeSchemaSwitch

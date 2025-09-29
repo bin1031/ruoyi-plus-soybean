@@ -3,9 +3,10 @@ import { computed, reactive, ref } from 'vue';
 import type { SelectOption } from 'naive-ui';
 import { useLoading } from '@sa/hooks';
 import { fetchCaptchaCode, fetchTenantList } from '@/service/api';
-import { fetchSocialAuthBinding } from '@/service/api/system';
+// import { fetchSocialAuthBinding } from '@/service/api/system';
+import { fetchGetConfigDetail } from '@/service/api/system/config';
 import { useAuthStore } from '@/store/modules/auth';
-import { useRouterPush } from '@/hooks/common/router';
+// import { useRouterPush } from '@/hooks/common/router';
 import { useFormRules, useNaiveForm } from '@/hooks/common/form';
 import { localStg } from '@/utils/storage';
 import { $t } from '@/locales';
@@ -14,7 +15,7 @@ defineOptions({
 });
 
 const authStore = useAuthStore();
-const { toggleLoginModule } = useRouterPush();
+// const { toggleLoginModule } = useRouterPush();
 const { formRef, validate } = useNaiveForm();
 const { loading: codeLoading, startLoading: startCodeLoading, endLoading: endCodeLoading } = useLoading();
 const { loading: tenantLoading, startLoading: startTenantLoading, endLoading: endTenantLoading } = useLoading();
@@ -107,19 +108,19 @@ function handleLoginRember() {
 
 handleLoginRember();
 
-// async function handleRegister() {
-//   const { data, error } = await fetchGetConfigDetail('sys.account.registerUser');
-//   if (error) return;
-//   registerEnabled.value = data.configValue === 'true';
-// }
-
-// handleRegister();
-
-async function handleSocialLogin(type: Api.System.SocialSource) {
-  const { data, error } = await fetchSocialAuthBinding(type, model.tenantId);
+async function handleRegister() {
+  const { data, error } = await fetchGetConfigDetail('sys.account.registerUser');
   if (error) return;
-  window.location.href = data;
+  registerEnabled.value = data.configValue === 'true';
 }
+
+handleRegister();
+
+// async function handleSocialLogin(type: Api.System.SocialSource) {
+//   const { data, error } = await fetchSocialAuthBinding(type, model.tenantId);
+//   if (error) return;
+//   window.location.href = data;
+// }
 </script>
 
 <template>
@@ -167,20 +168,25 @@ async function handleSocialLogin(type: Api.System.SocialSource) {
       <NSpace vertical :size="16" class="mb-8px">
         <div class="mx-6px mb-10px flex-y-center justify-between">
           <NCheckbox v-model:checked="remberMe" size="large">{{ $t('page.login.pwdLogin.rememberMe') }}</NCheckbox>
-          <NA type="primary" class="text-18px" @click="toggleLoginModule('reset-pwd')">
+          <!--
+ <NA type="primary" class="text-18px" @click="toggleLoginModule('reset-pwd')">
             {{ $t('page.login.pwdLogin.forgetPassword') }}
-          </NA>
+          </NA> 
+-->
         </div>
         <NButton type="primary" size="large" block :loading="authStore.loginLoading" @click="handleSubmit">
           {{ $t('common.login') }}
         </NButton>
-        <NButton v-if="registerEnabled" size="large" block @click="toggleLoginModule('register')">
+        <!--
+ <NButton v-if="registerEnabled" size="large" block @click="toggleLoginModule('register')">
           {{ $t('page.login.common.register') }}
-        </NButton>
+        </NButton> 
+-->
       </NSpace>
     </NForm>
 
-    <NDivider>
+    <!--
+ <NDivider>
       <div class="color-#858585">{{ $t('page.login.pwdLogin.otherAccountLogin') }}</div>
     </NDivider>
 
@@ -197,14 +203,17 @@ async function handleSocialLogin(type: Api.System.SocialSource) {
         </template>
         <span class="ml-6px">GitHub</span>
       </NButton>
-    </div>
+    </div> 
+-->
 
-    <div class="mt-32px w-full text-center text-18px text-#858585">
+    <!--
+ <div class="mt-32px w-full text-center text-18px text-#858585">
       您还没有账户？
       <NA type="primary" class="text-18px" @click="toggleLoginModule('register')">
         {{ $t('page.login.common.register') }}
       </NA>
-    </div>
+    </div>  
+-->
   </div>
 </template>
 

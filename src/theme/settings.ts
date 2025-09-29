@@ -58,7 +58,7 @@ export const themeSettings: App.Theme.ThemeSetting = {
   },
   watermark: {
     visible: import.meta.env.VITE_WATERMARK === 'Y',
-    text: 'RuoYi-Vue-Plus',
+    text: '湖南省湘非经贸商会',
     enableUserName: false
   },
   table: {

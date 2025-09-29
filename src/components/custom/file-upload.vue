@@ -19,6 +19,8 @@ interface Props {
   accept?: string;
   fileSize?: number;
   uploadType?: 'file' | 'image';
+  /** whether to delete file from server (OSS) on remove */
+  serverDelete?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -29,7 +31,8 @@ const props = withDefaults(defineProps<Props>(), {
   max: 5,
   accept: undefined,
   fileSize: 5,
-  uploadType: 'file'
+  uploadType: 'file',
+  serverDelete: true
 });
 
 const accept = computed(() => {
@@ -118,6 +121,9 @@ function handleError(options: { file: UploadFileInfo; event?: ProgressEvent }) {
 async function handleRemove(file: UploadFileInfo) {
   if (file.status !== 'finished') {
     return false;
+  }
+  if (!props.serverDelete) {
+    return true;
   }
   const { error } = await fetchBatchDeleteOss([file.id]);
   if (error) return false;

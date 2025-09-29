@@ -23,7 +23,7 @@ const cardData = computed<CardData[]>(() => [
   {
     key: 'visitCount',
     title: $t('page.home.visitCount'),
-    value: 9725,
+    value: 9999,
     unit: '',
     color: {
       start: '#ec4786',
@@ -33,8 +33,8 @@ const cardData = computed<CardData[]>(() => [
   },
   {
     key: 'turnover',
-    title: $t('page.home.turnover'),
-    value: 1026,
+    title: '项目数量',
+    value: 9999,
     unit: '$',
     color: {
       start: '#865ec0',
@@ -44,8 +44,8 @@ const cardData = computed<CardData[]>(() => [
   },
   {
     key: 'downloadCount',
-    title: $t('page.home.downloadCount'),
-    value: 970925,
+    title: '活动数量',
+    value: 9999,
     unit: '',
     color: {
       start: '#56cdf3',
@@ -55,8 +55,8 @@ const cardData = computed<CardData[]>(() => [
   },
   {
     key: 'dealCount',
-    title: $t('page.home.dealCount'),
-    value: 9527,
+    title: '会员数量',
+    value: 9999,
     unit: '',
     color: {
       start: '#fcbc25',

@@ -24,11 +24,29 @@ declare module "@elegant-router/types" {
     "403": "/403";
     "404": "/404";
     "500": "/500";
+    "consult": "/consult";
+    "consult_info-consult": "/consult/info-consult";
+    "consult_pjt-consult": "/consult/pjt-consult";
+    "consult_product-inquiry": "/consult/product-inquiry";
+    "consult_reply-template": "/consult/reply-template";
+    "consult_service-info": "/consult/service-info";
     "demo": "/demo";
     "demo_demo": "/demo/demo";
     "demo_tree": "/demo/tree";
     "home": "/home";
     "iframe-page": "/iframe-page/:url";
+    "information": "/information";
+    "information_activity": "/information/activity";
+    "information_article": "/information/article";
+    "information_member-application": "/information/member-application";
+    "information_pjt-info": "/information/pjt-info";
+    "information_prod-category": "/information/prod-category";
+    "information_product": "/information/product";
+    "information_recommend-product-export": "/information/recommend-product-export";
+    "information_recommend-product-import": "/information/recommend-product-import";
+    "information_recommend-project": "/information/recommend-project";
+    "information_sys-banner": "/information/sys-banner";
+    "information_sys-tag": "/information/sys-tag";
     "login": "/login/:module(pwd-login|code-login|register|reset-pwd|bind-wechat)?";
     "monitor": "/monitor";
     "monitor_cache": "/monitor/cache";
@@ -91,9 +109,11 @@ declare module "@elegant-router/types" {
     | "403"
     | "404"
     | "500"
+    | "consult"
     | "demo"
     | "home"
     | "iframe-page"
+    | "information"
     | "login"
     | "monitor"
     | "social-callback"
@@ -124,9 +144,25 @@ declare module "@elegant-router/types" {
     | "login"
     | "social-callback"
     | "user-center"
+    | "consult_info-consult"
+    | "consult_pjt-consult"
+    | "consult_product-inquiry"
+    | "consult_reply-template"
+    | "consult_service-info"
     | "demo_demo"
     | "demo_tree"
     | "home"
+    | "information_activity"
+    | "information_article"
+    | "information_member-application"
+    | "information_pjt-info"
+    | "information_prod-category"
+    | "information_product"
+    | "information_recommend-product-export"
+    | "information_recommend-product-import"
+    | "information_recommend-project"
+    | "information_sys-banner"
+    | "information_sys-tag"
     | "monitor_cache"
     | "monitor_logininfor"
     | "monitor_online"
