@@ -159,7 +159,7 @@ async function handleRemove(file: UploadFileInfo) {
             个，
           </template>
           <template v-if="fileSize">
-            每个大小不超过
+            单个大小不超过
             <b class="text-red-500">{{ fileSize }}MB</b>
           </template>
           <template v-if="accept">
@@ -169,24 +169,19 @@ async function handleRemove(file: UploadFileInfo) {
           的文件
         </NP>
       </NUploadDragger>
-      <NPopover v-else trigger="hover">
-        <template #trigger>
-          <NUploadDragger>
-            <SvgIcon icon="material-symbols:add-photo-alternate" class="text-58px color-#d8d8db dark:color-#a1a1a2" />
-          </NUploadDragger>
-        </template>
-        <span>点击或者拖动图片到该区域来上传</span>
-      </NPopover>
+      <NUploadDragger v-else>
+        <SvgIcon icon="material-symbols:add-photo-alternate" class="text-58px color-#d8d8db dark:color-#a1a1a2" />
+      </NUploadDragger>
     </NUpload>
     <NP v-if="showTip && uploadType === 'image'" depth="3">
-      请上传
+      请点击或者拖动图片来上传
       <template v-if="max">
         数量不超过
         <b class="text-red-500">{{ max }}</b>
         张，
       </template>
       <template v-if="fileSize">
-        每张大小不超过
+        单张大小不超过
         <b class="text-red-500">{{ fileSize }}MB</b>
       </template>
       <template v-if="accept">
