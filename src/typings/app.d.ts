@@ -561,6 +561,7 @@ declare namespace App {
           };
           pwdLogin: {
             title: string;
+            subTitle: string;
             rememberMe: string;
             forgetPassword: string;
             register: string;
@@ -569,6 +570,8 @@ declare namespace App {
             superAdmin: string;
             admin: string;
             user: string;
+            tenant: string;
+            notHaveAccount: string;
           };
           codeLogin: {
             title: string;
@@ -579,12 +582,15 @@ declare namespace App {
           };
           register: {
             title: string;
+            subTitle: string;
             agreement: string;
             protocol: string;
             policy: string;
+            haveAccount: string;
           };
           resetPwd: {
             title: string;
+            subTitle: string;
           };
           bindWeChat: {
             title: string;
