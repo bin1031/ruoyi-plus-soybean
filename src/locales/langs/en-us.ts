@@ -414,6 +414,7 @@ const local: App.I18n.Schema = {
       },
       pwdLogin: {
         title: 'Password Login',
+        subTitle: 'Welcome back! Please enter your account information',
         rememberMe: 'Remember password',
         forgetPassword: 'Forget password?',
         register: 'Register',
@@ -421,7 +422,9 @@ const local: App.I18n.Schema = {
         otherLoginMode: 'Other Login Mode',
         superAdmin: 'Super Admin',
         admin: 'Admin',
-        user: 'User'
+        user: 'User',
+        tenant: 'Please select tenant',
+        notHaveAccount: 'No account yet?'
       },
       codeLogin: {
         title: 'Verification Code Login',
@@ -432,12 +435,15 @@ const local: App.I18n.Schema = {
       },
       register: {
         title: 'Register',
+        subTitle: 'Welcome to register! Please enter your account information',
         agreement: 'I have read and agree to',
         protocol: '《User Agreement》',
-        policy: '《Privacy Policy》'
+        policy: '《Privacy Policy》',
+        haveAccount: 'Already have an account?'
       },
       resetPwd: {
-        title: 'Reset Password'
+        title: 'Reset Password',
+        subTitle: 'Please enter your phone number, we will send the verification code to your phone'
       },
       bindWeChat: {
         title: 'Bind WeChat'
