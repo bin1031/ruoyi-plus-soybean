@@ -410,6 +410,7 @@ const local: App.I18n.Schema = {
       },
       pwdLogin: {
         title: '密码登录',
+        subTitle: '欢迎回来！请输入您的账户信息',
         rememberMe: '记住密码',
         forgetPassword: '忘记密码？',
         register: '注册账号',
@@ -417,7 +418,9 @@ const local: App.I18n.Schema = {
         otherLoginMode: '其他登录方式',
         superAdmin: '超级管理员',
         admin: '管理员',
-        user: '普通用户'
+        user: '普通用户',
+        tenant: '请选择租户',
+        notHaveAccount: '还没有账号？'
       },
       codeLogin: {
         title: '验证码登录',
@@ -428,12 +431,15 @@ const local: App.I18n.Schema = {
       },
       register: {
         title: '注册账号',
+        subTitle: '欢迎注册！请输入您的账户信息',
         agreement: '我已经仔细阅读并接受',
         protocol: '《用户协议》',
-        policy: '《隐私权政策》'
+        policy: '《隐私权政策》',
+        haveAccount: '已有账号？'
       },
       resetPwd: {
-        title: '重置密码'
+        title: '重置密码',
+        subTitle: '请输入您的手机号，我们将发送验证码到您的手机'
       },
       bindWeChat: {
         title: '绑定微信'
